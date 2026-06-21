@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Lane Advisors — Elite Academic D3 Swimming Recruitment</title>
+    <meta name="description" content="D3 college swimming recruiting guidance from a University of Chicago D3 swimmer. Helping serious swimmers get recruited to elite academic programs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #0A192F;
+            --blue: #1E4D8C;
+            --accent: #4A90D9;
+            --light-blue: #EBF3FC;
+            --text: #1A1A2E;
+            --muted: #6B7280;
+            --white: #FFFFFF;
+            --off-white: #F8FAFC;
+            --border: #E2E8F0;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.2rem;
+            color: var(--navy);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-cta {
+            background: var(--navy);
+            color: var(--white);
+            padding: 0.5rem 1.25rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .nav-cta:hover { background: var(--blue); }
+
+        /* Layout */
+        section { padding: 5rem 2rem; }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .container-wide {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        /* Eyebrow */
+        .eyebrow {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+            margin-bottom: 1.25rem;
+        }
+
+        p {
+            color: #374151;
+            line-height: 1.75;
+            margin-bottom: 1rem;
+        }
+
+        p:last-child { margin-bottom: 0; }
+
+        /* Hero */
+        #hero {
+            padding-top: 9rem;
+            padding-bottom: 6rem;
+            background: var(--navy);
+        }
+
+        .hero-body {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.72);
+            max-width: 540px;
+            margin-bottom: 2.5rem;
+            line-height: 1.75;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.875rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary:hover { opacity: 0.88; }
+
+        /* Schools strip */
+        .schools-strip {
+            background: var(--light-blue);
+            padding: 1.25rem 2rem;
+            border-bottom: 1px solid #D0E4F5;
+        }
+
+        .schools-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .schools-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .schools-list {
+            font-size: 0.875rem;
+            color: var(--blue);
+            font-weight: 500;
+        }
+
+        /* About */
+        #about { background: var(--white); }
+
+        /* Package */
+        #package { background: var(--off-white); }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .package-item {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .package-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--light-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .package-item h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 0.4rem;
+        }
+
+        .package-item p {
+            font-size: 0.84rem;
+            color: var(--muted);
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        /* Pricing */
+        #pricing { background: var(--white); }
+
+        .pricing-card {
+            border: 2px solid var(--navy);
+            border-radius: 12px;
+            padding: 2.5rem;
+            max-width: 460px;
+            margin-top: 2rem;
+        }
+
+        .price {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3rem;
+            color: var(--navy);
+            letter-spacing: -0.03em;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .price-note {
+            font-size: 0.825rem;
+            color: var(--muted);
+            margin-bottom: 1.75rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: #374151;
+            margin-bottom: 0.7rem;
+            line-height: 1.5;
+        }
+
+        .check {
+            color: var(--accent);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .btn-dark {
+            display: block;
+            background: var(--navy);
+            color: var(--white);
+            padding: 0.875rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .btn-dark:hover { background: var(--blue); }
+
+        /* Contact */
+        #contact { background: var(--off-white); }
+
+        form {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 480px;
+        }
+
+        .form-field { display: flex; flex-direction: column; }
+
+        label {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--navy);
+            margin-bottom: 0.35rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text);
+            background: var(--white);
+            transition: border-color 0.2s;
+            outline: none;
+            appearance: none;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            padding: 0.875rem 2rem;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover { background: var(--blue); }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.45);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.45);
+            text-decoration: none;
+        }
+
+        footer a:hover { color: rgba(255, 255, 255, 0.7); }
+
+        /* Mobile */
+        @media (max-width: 640px) {
+            nav { padding: 0 1.25rem; }
+            section { padding: 4rem 1.25rem; }
+            #hero { padding-top: 7rem; }
+            .pricing-card { padding: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#" class="nav-logo">Open Lane Advisors</a>
+    <a href="#contact" class="nav-cta">Get Started</a>
+</nav>
+
+<section id="hero">
+    <div class="container">
+        <p class="hero-eyebrow">D3 College Swimming Recruitment</p>
+        <h1>Your lane to elite academic D3 programs.</h1>
+        <p class="hero-body">Most families navigate D3 recruiting blind. I went through it at the University of Chicago — and I'll show you exactly how it works, what coaches actually want, and how to get recruited to the schools that matter.</p>
+        <a href="#contact" class="btn-primary">Work With Me</a>
+    </div>
+</section>
+
+<div class="schools-strip">
+    <div class="schools-inner">
+        <span class="schools-label">Target Programs</span>
+        <span class="schools-list">University of Chicago &nbsp;·&nbsp; Johns Hopkins &nbsp;·&nbsp; MIT &nbsp;·&nbsp; Williams &nbsp;·&nbsp; Amherst &nbsp;·&nbsp; Emory &nbsp;·&nbsp; Bowdoin &nbsp;·&nbsp; NYU</span>
+    </div>
+</div>
+
+<section id="about">
+    <div class="container">
+        <p class="eyebrow">About</p>
+        <h2>I've been through this process. Most advisors haven't.</h2>
+        <p>I swam D3 at the University of Chicago — one of the most academically selective athletic programs in the country. I know how coaches at UAA and NESCAC schools evaluate recruits, what email scripts actually get responses, and how to navigate the full process from first contact to commitment.</p>
+        <p>D3 recruiting is invisible compared to D1. There's almost no professional guidance, and most families are operating blind. I built Open Lane Advisors to change that — giving serious swimmers and their families the insider knowledge that only comes from having done it yourself.</p>
+    </div>
+</section>
+
+<section id="package">
+    <div class="container-wide">
+        <div style="max-width: 720px; margin: 0 auto;">
+            <p class="eyebrow">What's Included</p>
+            <h2>Everything you need to recruit with confidence.</h2>
+        </div>
+        <div class="package-grid">
+            <div class="package-item">
+                <div class="package-icon">📋</div>
+                <h3>D3 Landscape Overview</h3>
+                <p>How D3 swimming actually works — conferences, tiers, academic profiles, and where the real opportunities are for your swimmer.</p>
+            </div>
+            <div class="package-item">
+                <div class="package-icon">📅</div>
+                <h3>Recruiting Timeline</h3>
+                <p>Exactly when to reach out, how to time your outreach by grade year, and what coaches expect at each stage of the process.</p>
+            </div>
+            <div class="package-item">
+                <div class="package-icon">✉️</div>
+                <h3>Proven Email Scripts</h3>
+                <p>Templates for first contact, follow-ups, and campus visit requests — the ones that actually get responses from coaches at academic D3 schools.</p>
+            </div>
+            <div class="package-item">
+                <div class="package-icon">📣</div>
+                <h3>Outreach Best Practices</h3>
+                <p>How to present your swimmer, what belongs in a recruiting profile, and how to stand out to coaches who see hundreds of emails a year.</p>
+            </div>
+            <div class="package-item">
+                <div class="package-icon">📞</div>
+                <h3>2 Strategy Calls</h3>
+                <p>One-on-one sessions to build your school list, review your outreach materials, and answer every question you have about the process.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="pricing">
+    <div class="container">
+        <p class="eyebrow">Pricing</p>
+        <h2>One package. Everything included.</h2>
+        <div class="pricing-card">
+            <div class="price">$500</div>
+            <p class="price-note">One-time fee &nbsp;·&nbsp; Limited availability each season</p>
+            <ul class="pricing-features">
+                <li><span class="check">✓</span> D3 landscape overview and school selection framework</li>
+                <li><span class="check">✓</span> Personalized recruiting timeline</li>
+                <li><span class="check">✓</span> Proven email scripts and outreach templates</li>
+                <li><span class="check">✓</span> Outreach best practices guide</li>
+                <li><span class="check">✓</span> 2 strategy calls (45 min each)</li>
+                <li><span class="check">✓</span> Email support between sessions</li>
+            </ul>
+            <a href="#contact" class="btn-dark">Apply to Work Together</a>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h2>Ready to get started?</h2>
+        <p>Fill out the form and I'll be in touch within 48 hours. I work with a limited number of families each recruiting season.</p>
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <div class="form-field">
+                <label for="name">Swimmer's name</label>
+                <input type="text" id="name" name="name" required placeholder="First and last name">
+            </div>
+            <div class="form-field">
+                <label for="email">Parent email</label>
+                <input type="email" id="email" name="email" required placeholder="your@email.com">
+            </div>
+            <div class="form-field">
+                <label for="grad">Graduation year</label>
+                <select id="grad" name="graduation_year" required>
+                    <option value="" disabled selected>Select year</option>
+                    <option>2026</option>
+                    <option>2027</option>
+                    <option>2028</option>
+                    <option>2029</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label for="message">Tell me about your swimmer and target schools</label>
+                <textarea id="message" name="message" placeholder="Events, best times, academic profile, schools you're considering..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Open Lane Advisors &nbsp;·&nbsp; <a href="mailto:openlaneadvisors@gmail.com">openlaneadvisors@gmail.com</a></p>
+</footer>
+
+</body>
+</html>
